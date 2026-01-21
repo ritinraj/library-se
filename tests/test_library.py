@@ -37,3 +37,13 @@ if __name__ == "__main__":
         lib.borrow_book(1)
         lib.return_book(1)
         self.assertFalse(lib.books[1]["borrowed"])
+    def test_report_contains_header(self):
+        lib = Library()
+        report = lib.generate_report()
+        self.assertIn("Book ID", report[0])
+
+    def test_report_contains_book(self):
+        lib = Library()
+        lib.add_book(1, "1984", "George Orwell")
+        report = lib.generate_report()
+        self.assertTrue(len(report) > 1)
